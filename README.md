@@ -1,4 +1,4 @@
-# Como ejecutar el proyecto# Sistema de Gestion de Pedidos de Vuelo# Sistema de Gestión de Pedidos de Vuelo ✈️
+# Como ejecutar el proyecto# Como ejecutar el proyecto# Sistema de Gestion de Pedidos de Vuelo# Sistema de Gestión de Pedidos de Vuelo ✈️
 
 
 
@@ -6,7 +6,7 @@
 
 
 
-- Docker Desktop (Windows) instalado y en ejecucionSistema web completo para gestionar pedidos de vuelo desarrollado con Django 5 y React 19.Sistema web completo para gestionar pedidos de vuelo desarrollado con Django 5 y React 19.
+- Docker Desktop (Windows) instalado y en ejecucion## Requisitos
 
 - Python 3.11+ y Node.js 20+ (solo para ejecucion manual)
 
@@ -14,79 +14,169 @@
 
 ## Opcion A: Usando Docker (recomendado)
 
-## Caracteristicas## 🚀 Características
+- Docker Desktop (Windows) instalado y en ejecucionSistema web completo para gestionar pedidos de vuelo desarrollado con Django 5 y React 19.Sistema web completo para gestionar pedidos de vuelo desarrollado con Django 5 y React 19.
 
 ### 1. Clonar el repositorio
 
-
+- Python 3.11+ y Node.js 20+ (solo para ejecucion manual)
 
 ```powershell
 
-git clone <URL_DEL_REPOSITORIO>- Formulario de solicitud de vuelos con usuario, destino y fecha- **Formulario de solicitud de vuelos**: Los usuarios pueden solicitar vuelos especificando destino y fecha
+git clone https://github.com/ErickCu/sistema-gestion-vuelos.git
 
-cd prueba
+cd sistema-gestion-vuelos
 
-```- Lista de solicitudes pendientes para operadores- **Gestión de solicitudes pendientes**: Los operadores pueden ver y aprobar solicitudes
-
-
-
-### 2. Levantar los contenedores- Notificaciones automaticas por email 2 dias antes del vuelo usando Celery- **Notificaciones automáticas**: Sistema de notificaciones por correo 2 días antes del vuelo usando Celery
+```## Opcion A: Usando Docker (recomendado)
 
 
 
-```powershell- Cache con Redis para optimizacion de consultas- **Caché con Redis**: Optimización de consultas de destinos
+### 2. Levantar los contenedores## Caracteristicas## 🚀 Características
+
+
+
+```powershell### 1. Clonar el repositorio
 
 docker-compose up --build -d
-
-```- Panel de administracion para gestionar destinos (ciudades de Ecuador)- **Panel de administración**: Gestión completa de destinos (ciudades de Ecuador)
-
-
-
-### 3. Aplicar migraciones y cargar datos- API REST con Django REST Framework- **API REST**: Backend robusto con Django REST Framework
-
-
-
-```powershell- Pruebas automaticas (tests unitarios)- **Pruebas automáticas**: Tests unitarios para modelos, serializers y vistas
-
-docker-compose exec backend python manage.py migrate
-
-docker-compose exec backend python manage.py createsuperuser- Contenedorizacion completa con Docker- **Contenedorización**: Despliegue completo con Docker
-
-docker-compose exec backend python manage.py load_destinos
 
 ```
 
 
 
-### 4. Acceder a la aplicacion## Stack Tecnologico## 🛠️ Stack Tecnológico
+### 3. Aplicar migraciones y cargar datos```powershell
 
 
 
-- Frontend: http://localhost
+```powershellgit clone <URL_DEL_REPOSITORIO>- Formulario de solicitud de vuelos con usuario, destino y fecha- **Formulario de solicitud de vuelos**: Los usuarios pueden solicitar vuelos especificando destino y fecha
+
+docker-compose exec backend python manage.py migrate
+
+docker-compose exec backend python manage.py createsuperusercd prueba
+
+docker-compose exec backend python manage.py load_destinos
+
+``````- Lista de solicitudes pendientes para operadores- **Gestión de solicitudes pendientes**: Los operadores pueden ver y aprobar solicitudes
+
+
+
+### 4. Acceder a la aplicacion
+
+
+
+- Frontend: http://localhost### 2. Levantar los contenedores- Notificaciones automaticas por email 2 dias antes del vuelo usando Celery- **Notificaciones automáticas**: Sistema de notificaciones por correo 2 días antes del vuelo usando Celery
 
 - API: http://localhost:8000/api
 
-- Admin: http://localhost:8000/admin### Backend### Backend
+- Admin: http://localhost:8000/admin
 
 
 
-### Comandos utiles- Django 5.0- Django 5.0
+### Comandos utiles```powershell- Cache con Redis para optimizacion de consultas- **Caché con Redis**: Optimización de consultas de destinos
 
 
 
-```powershell- Django REST Framework 3.14- Django REST Framework 3.14
+```powershelldocker-compose up --build -d
 
 # Ver logs
 
-docker-compose logs -f- PostgreSQL 15- PostgreSQL 15
+docker-compose logs -f```- Panel de administracion para gestionar destinos (ciudades de Ecuador)- **Panel de administración**: Gestión completa de destinos (ciudades de Ecuador)
 
 
 
-# Detener contenedores- Redis 7- Redis 7
+# Detener contenedores
 
 docker-compose down
 
-- Celery 5.3- Celery 5.3
+### 3. Aplicar migraciones y cargar datos- API REST con Django REST Framework- **API REST**: Backend robusto con Django REST Framework
+
+# Ejecutar tests
+
+docker-compose exec backend python manage.py test flights
+
+```
+
+```powershell- Pruebas automaticas (tests unitarios)- **Pruebas automáticas**: Tests unitarios para modelos, serializers y vistas
+
+## Opcion B: Ejecucion manual (sin Docker)
+
+docker-compose exec backend python manage.py migrate
+
+### Backend
+
+docker-compose exec backend python manage.py createsuperuser- Contenedorizacion completa con Docker- **Contenedorización**: Despliegue completo con Docker
+
+```powershell
+
+cd backenddocker-compose exec backend python manage.py load_destinos
+
+python -m venv venv
+
+venv\Scripts\activate```
+
+pip install -r requirements.txt
+
+python manage.py migrate
+
+python manage.py createsuperuser
+
+python manage.py load_destinos### 4. Acceder a la aplicacion## Stack Tecnologico## 🛠️ Stack Tecnológico
+
+python manage.py runserver
+
+```
+
+
+
+### Celery (en terminales separadas)- Frontend: http://localhost
+
+
+
+```powershell- API: http://localhost:8000/api
+
+celery -A config worker --loglevel=info
+
+celery -A config beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler- Admin: http://localhost:8000/admin### Backend### Backend
+
+```
+
+
+
+### Frontend
+
+### Comandos utiles- Django 5.0- Django 5.0
+
+```powershell
+
+cd frontend
+
+npm install
+
+npm run dev```powershell- Django REST Framework 3.14- Django REST Framework 3.14
+
+```
+
+# Ver logs
+
+### Variables de entorno
+
+docker-compose logs -f- PostgreSQL 15- PostgreSQL 15
+
+Para Docker, en `frontend/.env`:
+
+```
+
+VITE_API_URL=/api
+
+```# Detener contenedores- Redis 7- Redis 7
+
+
+
+Para desarrollo local, en `frontend/.env`:docker-compose down
+
+```
+
+VITE_API_URL=http://localhost:8000/api- Celery 5.3- Celery 5.3
+
+```
 
 # Ejecutar tests
 
